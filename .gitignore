@@ -1,0 +1,18 @@
+# Dependências (reinstaladas com npm install)
+node_modules/
+
+# Segredos e configuração local: NUNCA versionar
+.env
+
+# Banco de dados local (gerado por npm run seed). A barra inicial em /data/ ignora só a pasta
+# data da raiz; sem ela, o git também ignoraria src/data (a camada de dados do projeto).
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/
