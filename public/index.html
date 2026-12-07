@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReservaLab | Reserva de laboratórios e salas</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <!-- Mensagens rápidas (sucesso/erro). O texto entra sempre via textContent. -->
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <!-- ===== Tela de entrada: login e cadastro ===== -->
+  <main id="tela-login" class="cartao-central" hidden>
+    <h1>ReservaLab</h1>
+    <p class="sub">Reserva de laboratórios e salas</p>
+
+    <div class="abas">
+      <button type="button" id="aba-entrar" class="ativa">Entrar</button>
+      <button type="button" id="aba-cadastrar">Criar conta</button>
+    </div>
+
+    <form id="form-login">
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="username" required maxlength="120">
+      <label for="login-senha">Senha</label>
+      <input id="login-senha" type="password" autocomplete="current-password" required maxlength="72">
+      <button type="submit" class="primario">Entrar</button>
+    </form>
+
+    <form id="form-cadastro" hidden>
+      <label for="cad-nome">Nome</label>
+      <input id="cad-nome" type="text" autocomplete="name" required minlength="3" maxlength="80">
+      <label for="cad-email">E-mail</label>
+      <input id="cad-email" type="email" autocomplete="username" required maxlength="120">
+      <label for="cad-senha">Senha (mínimo 8, com letras e números)</label>
+      <input id="cad-senha" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+      <button type="submit" class="primario">Criar conta</button>
+    </form>
+  </main>
+
+  <!-- ===== Tela principal (após o login) ===== -->
+  <div id="tela-app" hidden>
+    <header class="topo">
+      <strong>ReservaLab</strong>
+      <span id="usuario-info"></span>
+      <button type="button" id="btn-sair">Sair</button>
+    </header>
+
+    <nav class="menu">
+      <button type="button" data-view="salas">Salas</button>
+      <button type="button" data-view="reservar">Nova reserva</button>
+      <button type="button" data-view="minhas">Minhas reservas</button>
+      <button type="button" data-view="todas" class="so-admin">Todas as reservas</button>
+      <button type="button" data-view="relatorio" class="so-admin">Relatório</button>
+    </nav>
+
+    <main class="conteudo">
+      <!-- Salas -->
+      <section id="view-salas" hidden>
+        <h2>Salas e laboratórios</h2>
+        <label for="filtro-tipo">Filtrar por tipo</label>
+        <select id="filtro-tipo">
+          <option value="">Todos</option>
+          <option value="laboratorio">Laboratórios</option>
+          <option value="sala">Salas</option>
+        </select>
+        <div id="lista-salas"></div>
+
+        <form id="form-sala" class="so-admin caixa">
+          <h3>Cadastrar sala (admin)</h3>
+          <label for="sala-nome">Nome</label>
+          <input id="sala-nome" type="text" required minlength="3" maxlength="80">
+          <label for="sala-tipo">Tipo</label>
+          <select id="sala-tipo">
+            <option value="laboratorio">Laboratório</option>
+            <option value="sala">Sala</option>
+          </select>
+          <label for="sala-capacidade">Capacidade</label>
+          <input id="sala-capacidade" type="number" min="1" max="500" value="30" required>
+          <button type="submit" class="primario">Cadastrar</button>
+        </form>
+      </section>
+
+      <!-- Nova reserva -->
+      <section id="view-reservar" hidden>
+        <h2>Nova reserva</h2>
+        <form id="form-reserva" class="caixa">
+          <label for="res-sala">Sala</label>
+          <select id="res-sala" required></select>
+          <label for="res-data">Data</label>
+          <input id="res-data" type="date" required>
+          <p class="rotulo">Horário (clique em um horário livre)</p>
+          <div id="grade-horarios"></div>
+          <label for="res-finalidade">Finalidade</label>
+          <input id="res-finalidade" type="text" required minlength="3" maxlength="200" placeholder="Ex.: aula de Banco de Dados">
+          <button type="submit" class="primario">Reservar</button>
+        </form>
+      </section>
+
+      <!-- Minhas reservas -->
+      <section id="view-minhas" hidden>
+        <h2>Minhas reservas</h2>
+        <div id="lista-minhas"></div>
+      </section>
+
+      <!-- Todas as reservas (admin) -->
+      <section id="view-todas" hidden>
+        <h2>Todas as reservas</h2>
+        <label for="filtro-data">Filtrar por data</label>
+        <input id="filtro-data" type="date">
+        <button type="button" id="btn-limpar-data">Limpar filtro</button>
+        <div id="lista-todas"></div>
+      </section>
+
+      <!-- Relatório (admin) -->
+      <section id="view-relatorio" hidden>
+        <h2>Uso por sala</h2>
+        <div id="tabela-relatorio"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts externos (a política de segurança do helmet bloqueia JS dentro do HTML) -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
